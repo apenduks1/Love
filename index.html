@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Я тебе люблю</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Marck+Script&family=Manrope:wght@300;400;600&family=Playfair+Display:ital,wght@0,500;1,500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --sky-top:#221226;
+    --sky-mid:#4a2438;
+    --sky-bottom:#7a4356;
+    --bloom:#f2a9bd;
+    --bloom-deep:#d97e9c;
+    --gold:#e8b979;
+    --cream:#fbf3ec;
+    --shadow:#150c19;
+  }
+
+  *{box-sizing:border-box;}
+  html,body{margin:0;padding:0;}
+
+  body{
+    min-height:100vh;
+    background:linear-gradient(180deg,var(--sky-top) 0%,var(--sky-mid) 45%,var(--sky-bottom) 100%);
+    overflow-x:hidden;
+    font-family:'Manrope',sans-serif;
+    color:var(--cream);
+    position:relative;
+  }
+
+  @media (prefers-reduced-motion: reduce){
+    *{animation-duration:0.001ms !important; animation-iteration-count:1 !important; transition-duration:0.001ms !important;}
+  }
+
+  /* --- stars --- */
+  .stars{
+    position:fixed; inset:0; width:100%; height:100%;
+    pointer-events:none; z-index:0;
+  }
+  .star{
+    position:absolute; width:2px; height:2px; border-radius:50%;
+    background:var(--cream); opacity:0.6;
+    animation:twinkle 3.5s ease-in-out infinite;
+  }
+  @keyframes twinkle{
+    0%,100%{opacity:0.15; transform:scale(1);}
+    50%{opacity:0.9; transform:scale(1.6);}
+  }
+
+  /* --- hearts drifting up --- */
+  .hearts{
+    position:fixed; inset:0; width:100%; height:100%;
+    pointer-events:none; overflow:hidden; z-index:1;
+  }
+  .heart{
+    position:absolute;
+    bottom:-40px;
+    font-size:14px;
+    color:var(--bloom);
+    opacity:0;
+    animation:drift 9s linear infinite;
+  }
+  @keyframes drift{
+    0%{transform:translateY(0) translateX(0) rotate(0deg); opacity:0;}
+    8%{opacity:0.7;}
+    90%{opacity:0.5;}
+    100%{transform:translateY(-110vh) translateX(var(--dx,20px)) rotate(25deg); opacity:0;}
+  }
+
+  main{
+    position:relative; z-index:2;
+    min-height:100vh;
+    display:flex; flex-direction:column;
+    align-items:center; justify-content:center;
+    text-align:center;
+    padding:6vh 6vw;
+  }
+
+  /* --- blooming flower, the signature element --- */
+  .bloom-wrap{
+    width:180px; height:180px;
+    margin-bottom:2.2rem;
+    position:relative;
+  }
+  .bloom{
+    width:100%; height:100%;
+    transform:scale(0.3);
+    opacity:0;
+    animation:bloomIn 1.8s cubic-bezier(.19,1,.22,1) 0.3s forwards;
+    filter:drop-shadow(0 0 24px rgba(242,169,189,0.35));
+  }
+  @keyframes bloomIn{
+    0%{transform:scale(0.2) rotate(-8deg); opacity:0;}
+    60%{opacity:1;}
+    100%{transform:scale(1) rotate(0deg); opacity:1;}
+  }
+  .petal{
+    transform-origin:90px 90px;
+    animation:sway 6s ease-in-out infinite;
+  }
+  .petal:nth-child(2){animation-delay:0.3s;}
+  .petal:nth-child(3){animation-delay:0.6s;}
+  .petal:nth-child(4){animation-delay:0.9s;}
+  .petal:nth-child(5){animation-delay:1.2s;}
+  @keyframes sway{
+    0%,100%{transform:rotate(0deg) scale(1);}
+    50%{transform:rotate(2deg) scale(1.02);}
+  }
+  .bloom-center{
+    animation:pulse 2.4s ease-in-out infinite;
+    transform-origin:90px 90px;
+  }
+  @keyframes pulse{
+    0%,100%{transform:scale(1);}
+    50%{transform:scale(1.12);}
+  }
+
+  /* --- headline reveal --- */
+  .eyebrow{
+    font-family:'Manrope',sans-serif;
+    letter-spacing:0.35em;
+    text-transform:uppercase;
+    font-size:0.65rem;
+    color:var(--gold);
+    opacity:0;
+    animation:fadeUp 1s ease 1.6s forwards;
+  }
+
+  h1{
+    font-family:'Playfair Display', serif;
+    font-style:italic;
+    font-weight:500;
+    font-size:clamp(2.2rem, 7vw, 4.2rem);
+    margin:0.6rem 0 0.4rem;
+    color:var(--cream);
+    opacity:0;
+    animation:fadeUp 1.1s ease 1.9s forwards;
+  }
+
+  .script{
+    font-family:'Marck Script', cursive;
+    color:var(--bloom);
+    font-size:1.15em;
+  }
+
+  p.sub{
+    max-width:34ch;
+    font-size:1rem;
+    line-height:1.7;
+    color:rgba(251,243,236,0.75);
+    font-weight:300;
+    opacity:0;
+    animation:fadeUp 1.1s ease 2.3s forwards;
+  }
+
+  @keyframes fadeUp{
+    from{opacity:0; transform:translateY(14px);}
+    to{opacity:1; transform:translateY(0);}
+  }
+
+  /* --- button --- */
+  .again{
+    margin-top:2.4rem;
+    background:transparent;
+    border:1px solid rgba(251,243,236,0.35);
+    color:var(--cream);
+    font-family:'Manrope',sans-serif;
+    font-size:0.8rem;
+    letter-spacing:0.08em;
+    padding:0.85rem 1.8rem;
+    border-radius:999px;
+    cursor:pointer;
+    opacity:0;
+    animation:fadeUp 1.1s ease 2.7s forwards;
+    transition:background 0.3s ease, border-color 0.3s ease, transform 0.2s ease;
+  }
+  .again:hover{
+    background:rgba(242,169,189,0.12);
+    border-color:var(--bloom);
+    transform:translateY(-2px);
+  }
+  .again:focus-visible{
+    outline:2px solid var(--gold);
+    outline-offset:3px;
+  }
+
+  footer{
+    position:relative; z-index:2;
+    text-align:center;
+    padding:2.5rem 1rem 2rem;
+    font-size:0.7rem;
+    letter-spacing:0.08em;
+    color:rgba(251,243,236,0.35);
+  }
+</style>
+</head>
+<body>
+
+<div class="stars" id="stars"></div>
+<div class="hearts" id="hearts"></div>
+
+<main>
+  <div class="bloom-wrap">
+    <svg class="bloom" viewBox="0 0 180 180" xmlns="http://www.w3.org/2000/svg">
+      <g class="petal">
+        <ellipse cx="90" cy="45" rx="24" ry="40" fill="var(--bloom)" opacity="0.9"/>
+      </g>
+      <g class="petal" transform="rotate(72 90 90)">
+        <ellipse cx="90" cy="45" rx="24" ry="40" fill="var(--bloom-deep)" opacity="0.9"/>
+      </g>
+      <g class="petal" transform="rotate(144 90 90)">
+        <ellipse cx="90" cy="45" rx="24" ry="40" fill="var(--bloom)" opacity="0.9"/>
+      </g>
+      <g class="petal" transform="rotate(216 90 90)">
+        <ellipse cx="90" cy="45" rx="24" ry="40" fill="var(--bloom-deep)" opacity="0.9"/>
+      </g>
+      <g class="petal" transform="rotate(288 90 90)">
+        <ellipse cx="90" cy="45" rx="24" ry="40" fill="var(--bloom)" opacity="0.9"/>
+      </g>
+      <circle class="bloom-center" cx="90" cy="90" r="16" fill="var(--gold)"/>
+    </svg>
+  </div>
+
+  <p class="eyebrow">для тебе</p>
+  <h1>Я тебе <span class="script">люблю</span></h1>
+  <p class="sub">Кожен день з тобою — тепліший за попередній. Ти моя найкраща подія, і я щасливий, що можу сказати тобі це саме зараз мій бегимотикcd /d C:\Users\Admin\Desktop\Code\love
+git init</p>
+
+  <button class="again" id="again">розквітнути ще раз від кохання</button>
+</main>
+
+<footer>зроблено з ніжністю</footer>
+
+<script>
+  // stars
+  const starsBox = document.getElementById('stars');
+  const STAR_COUNT = 60;
+  for(let i=0;i<STAR_COUNT;i++){
+    const s = document.createElement('div');
+    s.className='star';
+    s.style.left = Math.random()*100+'%';
+    s.style.top = Math.random()*70+'%';
+    s.style.animationDelay = (Math.random()*3.5)+'s';
+    s.style.animationDuration = (2.5+Math.random()*3)+'s';
+    starsBox.appendChild(s);
+  }
+
+  // drifting hearts
+  const heartsBox = document.getElementById('hearts');
+  const HEART_GLYPHS = ['♥','❁'];
+  function spawnHeart(){
+    const h = document.createElement('div');
+    h.className='heart';
+    h.textContent = HEART_GLYPHS[Math.floor(Math.random()*HEART_GLYPHS.length)];
+    h.style.left = Math.random()*100+'%';
+    h.style.setProperty('--dx', (Math.random()*60-30)+'px');
+    h.style.fontSize = (10+Math.random()*14)+'px';
+    h.style.animationDuration = (7+Math.random()*5)+'s';
+    heartsBox.appendChild(h);
+    setTimeout(()=>h.remove(), 13000);
+  }
+  for(let i=0;i<8;i++){ setTimeout(spawnHeart, i*700); }
+  setInterval(spawnHeart, 1400);
+
+  // replay bloom animation
+  const bloom = document.querySelector('.bloom');
+  document.getElementById('again').addEventListener('click', ()=>{
+    bloom.style.animation='none';
+    void bloom.offsetWidth;
+    bloom.style.animation='bloomIn 1.8s cubic-bezier(.19,1,.22,1) forwards';
+  });
+</script>
+
+</body>
+</html>
